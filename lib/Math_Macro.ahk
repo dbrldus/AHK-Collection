@@ -13,6 +13,10 @@
     Send("{Up}")
 }
 
+::\dp::{
+    SendText("\displaystyle")
+}
+
 ::\lr::{
     SendText("\left(  \right)")
     Send("{Left 7}")
@@ -35,11 +39,37 @@
     Send("{Up}")
 }
 
-Hotstring(":*?X:(?<=\\\\diff)[A-Za-z]+", (m) => "diff(" m[0] ")")
-
-:*?:\pdiff::{
-    SendText("\frac{\partial}{\partial x}")
+::\lim::{
+    SendText("\lim_{ \to }")
+    Send("{Left 5}")
 }
+
+:*?:\diff::
+{
+    ih := InputHook("V", "{Enter}")
+    ih.Start()
+    ih.Wait()
+    ch := ih.Input
+    if (ch = "")
+        return
+    len := StrLen(ch)+1
+    Send("{Backspace " len "}")
+    SendText("\frac{d}{d" ch "}")
+}
+
+:*?:\pdiff::
+{
+    ih := InputHook("V", "{Enter}")
+    ih.Start()
+    ih.Wait()
+    ch := ih.Input
+    if (ch = "")
+        return
+    len := StrLen(ch)+1
+    Send("{Backspace " len "}")
+    SendText("\frac{\partial}{\partial " ch "}")
+}
+
 ::\int::{
     SendText("\int_{}^{}")
     Send("{Left 4}")
@@ -75,7 +105,7 @@ F1::{
     SendText("\beta")
 }
 ::\D::{
-    SendText("\delta")
+    SendText("\Delta")
 }
 ::\t::{
     SendText("\theta")
